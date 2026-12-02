@@ -6,6 +6,6 @@
 {{- end -}}
 {{- $settings = setValueAtPath "font" "IosevkaTerm Nerd Font Mono" $settings -}}
 {{- /* Herdr's default terminal font size is 14. */ -}}
-{{- $settings = setValueAtPath "font_size" 15 $settings -}}
+{{- $settings = setValueAtPath "font_size" 14 $settings -}}
 {{- $settings = setValueAtPath "theme" "gruvbox-dark-hard" $settings -}}
 {{ $settings | toPrettyJson }}
