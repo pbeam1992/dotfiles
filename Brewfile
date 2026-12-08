@@ -2,6 +2,7 @@
 # (see home/run_onchange_after_install-packages.sh.tmpl).
 
 brew "chezmoi"
+brew "lazygit"
 brew "starship"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
