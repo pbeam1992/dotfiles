@@ -79,10 +79,11 @@ defaults write com.apple.dock mru-spaces -bool false   # keep Spaces in a fixed 
 # Pinned apps, in order. Finder is always first and cannot be removed, so it is not listed.
 # For each entry the first path that exists is used; an app that is not installed is skipped.
 dock_apps=(
-  "/System/Applications/Reminders.app"
+  "/Applications/Todoist.app"
   "/Applications/Obsidian.app"
   "/Applications/LINE.app"
   "/Applications/Slack.app"
+  "/Applications/Microsoft Teams.app"
   "/Applications/Google Chrome.app"
   "/Applications/Claude.app"
   "/Applications/Herdr.app:${HOME}/Applications/Herdr.app"
