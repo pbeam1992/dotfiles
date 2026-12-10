@@ -83,6 +83,7 @@ dock_apps=(
   "/Applications/Obsidian.app"
   "/Applications/LINE.app"
   "/Applications/Slack.app"
+  "/Applications/Microsoft Outlook.app"
   "/Applications/Microsoft Teams.app"
   "/Applications/Google Chrome.app"
   "/Applications/Claude.app"
