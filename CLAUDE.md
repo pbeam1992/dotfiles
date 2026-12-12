@@ -42,6 +42,13 @@ fresh machine. The repo is **public**: never commit secrets, private keys or tok
   `font_size` and `theme` keys. It must not have a `.tmpl` suffix, or `.chezmoi.stdin` is unavailable.
 - `home/dot_config/herdr-app/themes/gruvbox-dark-hard.json` is the Herdr theme that `theme`
   names. The `themes` directory must not be `exact_`, because Herdr ships its own themes there.
+- `home/dot_claude/executable_statusline.sh` is the Claude Code status line, and
+  `home/dot_claude/modify_settings.json` (a modify-template like Herdr's, since Claude Code writes to
+  `settings.json` too) sets only the `statusLine` key. `dot_claude` must not be `exact_`. The script
+  runs on stock bash 3.2 and `/usr/bin/jq`, and uses ANSI palette colours only. The Fable weekly
+  limit is not in the documented status line input: it comes from the CLI's undocumented `get_usage`
+  request, fetched in the background and cached in `~/.cache/claude-statusline`. If the Fable meter
+  disappears after a Claude Code update, look there first.
 - The remote fetches over HTTPS and pushes over SSH (`init.bash` sets the push URL and adds
   GitHub's pinned host key to `known_hosts`). Pushing uses the 1Password SSH agent.
 - Commits are SSH-signed through 1Password (`home/private_dot_gitconfig`), so `git commit` waits

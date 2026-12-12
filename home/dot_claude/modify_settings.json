@@ -1,0 +1,10 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Claude Code writes to this file too, so only the status line is set here. */ -}}
+{{- $settings := dict -}}
+{{- if .chezmoi.stdin | trim -}}
+{{-   $settings = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- /* The refresh interval, in seconds, keeps the reset countdowns moving while idle. */ -}}
+{{- $statusLine := dict "type" "command" "command" "~/.claude/statusline.sh" "refreshInterval" 60 -}}
+{{- $settings = setValueAtPath "statusLine" $statusLine $settings -}}
+{{ $settings | toPrettyJson }}
