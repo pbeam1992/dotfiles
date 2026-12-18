@@ -8,6 +8,8 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 
 cask "1password"
+cask "ardia"
+cask "chatgpt"
 cask "claude"
 cask "claude-code@latest"
 cask "font-iosevka-term-nerd-font"
