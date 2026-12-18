@@ -1,0 +1,27 @@
+#!/bin/bash
+#
+# Installs the global tools listed in ~/.config/mise/config.toml. chezmoi re-runs this script
+# whenever its rendered content changes, and the hash below changes whenever that config does.
+# It must sort after install-packages, which installs mise.
+#
+# mise config hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+
+set -euo pipefail
+
+# brew is not on PATH in every context (e.g. a shell without ~/.zprofile loaded).
+for prefix in /opt/homebrew /usr/local; do
+  if [[ -x "${prefix}/bin/brew" ]]; then
+    eval "$("${prefix}/bin/brew" shellenv)"
+    break
+  fi
+done
+
+if ! command -v mise >/dev/null 2>&1; then
+  echo "error: mise is not installed; it should have come from the Brewfile" >&2
+  exit 1
+fi
+
+echo "Installing tools with mise..."
+# Run from $HOME so a project's mise.toml in the current directory is not picked up.
+cd "${HOME}"
+mise install

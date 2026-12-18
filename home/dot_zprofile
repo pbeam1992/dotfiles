@@ -1,2 +1,8 @@
 
 eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+
+# Put mise's shims on PATH so non-interactive login shells find its tools too. Interactive shells
+# switch to the full activation in ~/.zshrc. Guarded because mise comes from the Brewfile.
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate zsh --shims)"
+fi

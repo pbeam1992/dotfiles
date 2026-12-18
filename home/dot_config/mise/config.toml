@@ -1,0 +1,6 @@
+# Global tool versions. chezmoi runs `mise install` whenever this file changes
+# (see home/run_onchange_after_install-tools.sh.tmpl in the dotfiles repo).
+# A project can override these with its own mise.toml.
+
+[tools]
+node = "lts"

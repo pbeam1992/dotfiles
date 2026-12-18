@@ -32,6 +32,14 @@ fresh machine. The repo is **public**: never commit secrets, private keys or tok
 - `home/dot_zshrc` sources the Homebrew-installed zsh plugins and Starship. Each is guarded,
   because chezmoi writes `~/.zshrc` before `brew bundle` has installed them, and
   `zsh-syntax-highlighting` must stay last.
+- `home/dot_config/mise/config.toml` lists the global language runtimes (Node), which come from
+  [mise](https://mise.jdx.dev), not Homebrew. To add a runtime, edit that file only:
+  `home/run_onchange_after_install-tools.sh.tmpl` embeds its hash and runs `mise install`. That
+  script's name must keep sorting after `install-packages`, which installs mise itself.
+  `home/dot_zprofile` puts mise's shims on PATH for non-interactive login shells, and
+  `home/dot_zshrc` runs the full `mise activate` for interactive ones.
+  `mise use -g` writes to the applied copy in `~/.config/mise`, so edit the source file instead, or
+  run `chezmoi re-add` afterwards.
 - There is deliberately no `starship.toml`. Starship's default prompt uses the terminal's ANSI
   colours, so it follows whatever theme Herdr shows. Before adding a Starship config with fixed
   hex colours (including presets such as `gruvbox-rainbow`, which was tried and rejected), warn

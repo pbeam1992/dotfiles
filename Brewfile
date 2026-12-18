@@ -3,6 +3,7 @@
 
 brew "chezmoi"
 brew "lazygit"
+brew "mise"
 brew "starship"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
