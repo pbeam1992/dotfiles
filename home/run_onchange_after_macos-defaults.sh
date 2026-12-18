@@ -85,7 +85,6 @@ dock_apps=(
   "/Applications/Slack.app"
   "/Applications/Microsoft Outlook.app"
   "/Applications/Microsoft Teams.app"
-  "/Applications/Google Chrome.app"
   "/Applications/Claude.app"
   "/Applications/Herdr.app:${HOME}/Applications/Herdr.app"
   "/System/Applications/Music.app"
